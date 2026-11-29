@@ -1,0 +1,106 @@
+
+/* CINEVAULT LIVE CATALOGUE */
+
+(() => {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+  let movies = [];
+  let active = "All";
+
+  function add(item) {
+    movies.push({ ...item, id: movies.length + 1 });
+  }
+
+  function render() {
+    const search = $("search").value.toLowerCase();
+
+    const results = movies.filter(movie => {
+      const category = active === "All" || movie.type === active;
+      const match = (movie.title + " " + movie.genre)
+        .toLowerCase().includes(search);
+      return category && match;
+    });
+
+    $("catalog").innerHTML = results.map(movie => `
+      <article class="card" onclick="showCineDetail(${movie.id})">
+        <div class="poster">
+          ${movie.image ? `<img src="${movie.image}" loading="lazy" alt="">` : ""}
+          <span>${movie.title}</span>
+        </div>
+        <div class="info">
+          <b>${movie.title}</b>
+          <div class="meta">${movie.type} · ${movie.year}</div>
+          <div class="meta">${movie.genre}</div>
+        </div>
+      </article>
+    `).join("");
+
+    $("empty").hidden = results.length > 0;
+    $("sub").textContent = results.length + " titles available";
+  }
+
+  window.showCineDetail = id => {
+    const movie = movies.find(m => m.id === id);
+    if (!movie) return;
+
+    $("detail").innerHTML = `
+      <h2>${movie.title}</h2>
+      <p>${movie.type} · ${movie.year}</p>
+      <p>${movie.genre}</p>
+      <p>${movie.description || "No description available."}</p>
+      ${movie.url ? `<a href="${movie.url}" target="_blank" rel="noopener">More details</a>` : ""}
+    `;
+
+    $("modal").style.display = "flex";
+  };
+
+  async function loadCatalogue() {
+    $("heading").textContent = "Loading live catalogue...";
+
+    const sources = [
+      fetch("https://api.jikan.moe/v4/top/anime?limit=20")
+        .then(r => r.json())
+        .then(data => data.data.forEach(a => add({
+          title: a.title,
+          type: "Anime",
+          year: a.year || "—",
+          genre: (a.genres || []).map(g => g.name).join(", "),
+          description: a.synopsis || "",
+          image: a.images?.jpg?.large_image_url,
+          url: a.url
+        }))),
+
+      fetch("https://api.tvmaze.com/shows?page=0")
+        .then(r => r.json())
+        .then(data => data.slice(0, 80).forEach(s => add({
+          title: s.name,
+          type: "Series",
+          year: s.premiered?.slice(0, 4) || "—",
+          genre: (s.genres || []).join(", "),
+          description: (s.summary || "").replace(/<[^>]*>/g, ""),
+          image: s.image?.medium,
+          url: s.url
+        })))
+    ];
+
+    await Promise.allSettled(sources);
+    $("heading").textContent = "Explore CineVault";
+    render();
+  }
+
+  document.querySelectorAll("[data-chip],[data-filter]")
+    .forEach(button => {
+      button.addEventListener("click", () => {
+        active = button.dataset.chip || button.dataset.filter;
+        render();
+      });
+    });
+
+  $("search").addEventListener("input", render);
+
+  loadCatalogue().catch(error => {
+    console.error("CineVault error:", error);
+    $("sub").textContent = "Catalogue unavailable. Please refresh.";
+  });
+})();
