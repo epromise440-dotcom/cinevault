@@ -70,4 +70,5 @@ function closeDetail(){$("modal").style.display="none"}
 document.querySelectorAll("[data-chip],[data-filter]").forEach(b=>b.addEventListener("click",()=>filterBy(b.dataset.chip||b.dataset.filter)));
 $("search").addEventListener("input",render);$("year").textContent=new Date().getFullYear();render();
 </script>
+<script src="cinevault-catalog.js"></script>
 </body></html>
