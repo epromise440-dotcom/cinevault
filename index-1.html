@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b10">
+<title>CineVault — Your next obsession starts here</title>
+<style>
+:root{--bg:#080b10;--panel:#111821;--muted:#9aa8b6;--line:#263341;--green:#42e6a0;--white:#f5f7fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#080b10ed;backdrop-filter:blur(14px);border-bottom:1px solid #202b35}
+nav{max-width:1200px;margin:auto;height:70px;padding:0 22px;display:flex;align-items:center;gap:30px}
+.logo{font-size:21px;font-weight:950;letter-spacing:.7px}.logo span{color:var(--green)}
+.navlinks{display:flex;gap:18px}.navlinks button,.plain{background:none;border:0;color:#b8c3cc;cursor:pointer;font-weight:700}.navlinks button:hover,.navlinks button.active{color:var(--green)}
+.search{margin-left:auto;background:#121b25;border:1px solid var(--line);border-radius:30px;padding:9px 14px;display:flex;gap:8px;width:250px}.search input{width:100%;min-width:0;background:none;border:0;outline:0;color:white}
+.wrap{max-width:1200px;margin:auto;padding:0 22px}
+.hero{min-height:400px;margin:28px 0 22px;border:1px solid #30423e;border-radius:24px;overflow:hidden;display:flex;align-items:center;background:linear-gradient(90deg,#07100fee,#07100fc9 52%,#07100f35),url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1800&q=90') center/cover}
+.herotxt{padding:55px;max-width:690px}.eyebrow{color:var(--green);font-weight:900;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.02;letter-spacing:-2px;margin:14px 0}.herotxt p{color:#c2cbd1;max-width:540px;font-size:16px}
+.btn{background:var(--green);color:#06140d;border:0;border-radius:10px;padding:12px 17px;font-weight:900;cursor:pointer}.btn.secondary{background:#1a2934;color:white;border:1px solid #394a57}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.filters{display:flex;gap:9px;overflow:auto;padding:8px 0 20px}.chip{white-space:nowrap;border:1px solid var(--line);background:#111923;color:#b9c5ce;border-radius:30px;padding:8px 15px;cursor:pointer}.chip.active,.chip:hover{background:#153b2b;border-color:#32996b;color:#b8ffda}
+.section{margin:25px 0 40px}.head{display:flex;align-items:end;justify-content:space-between;margin-bottom:16px}.head h2{margin:0;font-size:23px}.head p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden;cursor:pointer;transition:.2s}.card:hover{transform:translateY(-5px);border-color:#3aa878;box-shadow:0 15px 35px #0006}
+.poster{height:245px;display:grid;place-items:center;text-align:center;padding:15px;font-weight:950;font-size:22px;background:radial-gradient(circle at 25% 20%,#315f53,#1a2b3c 58%,#101720);position:relative}
+.poster img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.tag{position:absolute;top:10px;left:10px;background:#071811e8;color:#9ff4c7;border:1px solid #347d5d;border-radius:20px;padding:4px 8px;font-size:10px}
+.info{padding:12px}.info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{font-size:12px;color:var(--muted);margin-top:4px}
+.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:12px;margin-top:50px}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:10;align-items:center;justify-content:center;padding:18px}.dialog{width:min(650px,100%);background:#121c27;border:1px solid #344653;border-radius:18px;padding:24px;position:relative}.close{position:absolute;right:15px;top:10px;background:none;border:0;color:white;font-size:27px;cursor:pointer}.detail{display:grid;grid-template-columns:160px 1fr;gap:20px}.detailposter{min-height:220px;border-radius:12px;background:linear-gradient(145deg,#315f53,#172536);display:grid;place-items:center;text-align:center;padding:12px;font-weight:900}
+@media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.poster{height:220px}}
+@media(max-width:600px){nav{height:62px;padding:0 14px;gap:10px}.navlinks{display:none}.logo{font-size:18px}.search{width:45vw}.wrap{padding:0 14px}.hero{min-height:340px;margin-top:18px}.herotxt{padding:30px 22px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.poster{height:200px;font-size:18px}.head h2{font-size:20px}.detail{grid-template-columns:100px 1fr;gap:13px}.detailposter{min-height:150px;font-size:14px}}
+</style>
+</head>
+<body>
+<header><nav><div class="logo">CINE<span>VAULT</span></div><div class="navlinks"><button class="active" data-filter="All">Home</button><button data-filter="Movie">Movies</button><button data-filter="Series">Series</button><button data-filter="Anime">Anime</button></div><label class="search">⌕ <input id="search" placeholder="Search titles..." aria-label="Search titles"></label></nav></header>
+<main class="wrap">
+<section class="hero"><div class="herotxt"><div class="eyebrow">Your entertainment vault</div><h1>Your next obsession<br><span style="color:var(--green)">starts here.</span></h1><p>Explore movies, series and anime. Discover new stories, browse details and find official places to watch.</p><div class="actions"><button class="btn" onclick="filterBy('All')">Explore library →</button><button class="btn secondary" onclick="filterBy('Anime')">Explore anime</button></div></div></section>
+<div class="filters"><button class="chip active" data-chip="All">Everything</button><button class="chip" data-chip="Movie">Movies</button><button class="chip" data-chip="Series">TV series</button><button class="chip" data-chip="Anime">Anime</button><button class="chip" data-chip="Action">Action</button><button class="chip" data-chip="Romance">Romance</button><button class="chip" data-chip="Comedy">Comedy</button></div>
+<section class="section"><div class="head"><div><h2 id="heading">Featured picks</h2><p id="sub">A hand-picked sample library to explore</p></div></div><div class="grid" id="catalog"></div><div class="empty" id="empty" hidden>No titles found. Try another search or category.</div></section>
+<section class="section"><div class="head"><div><h2>Discover your next favourite</h2><p>Browse by mood and content type</p></div></div><div class="filters"><button class="chip" onclick="filterBy('Movie')">🎬 Movies</button><button class="chip" onclick="filterBy('Series')">📺 Series</button><button class="chip" onclick="filterBy('Anime')">🇯🇵 Anime</button></div></section>
+</main>
+<footer><div class="wrap">CINEVAULT · Movies · Series · Anime<br><br>Only content you own or are authorized to distribute should be hosted or linked for download. © <span id="year"></span> CineVault.</div></footer>
+<div class="modal" id="modal"><div class="dialog"><button class="close" onclick="closeDetail()">×</button><div id="detail"></div></div></div>
+<script>
+const titles=[
+{id:1,title:"The Last Lighthouse",type:"Movie",genre:"Adventure · Drama",year:"2025",desc:"A coastal mystery about a lighthouse keeper who discovers a signal hidden in the light.",tag:"FEATURED"},
+{id:2,title:"Neon Horizon",type:"Movie",genre:"Sci-Fi · Action",year:"2024",desc:"A courier races across a futuristic city with a message that could change everything.",tag:"POPULAR"},
+{id:3,title:"Letters in Spring",type:"Series",genre:"Romance · Drama",year:"2025",desc:"Two old friends reconnect as their town prepares for its annual spring festival."},
+{id:4,title:"The Clockwork Isles",type:"Anime",genre:"Fantasy · Adventure",year:"2025",desc:"A young inventor sails between floating islands to uncover the origin of a mysterious machine.",tag:"ANIME"},
+{id:5,title:"Starlight Academy",type:"Anime",genre:"Comedy · Fantasy",year:"2024",desc:"Students at an unusual academy learn that small talents can create extraordinary things."},
+{id:6,title:"Midnight Courier",type:"Anime",genre:"Action · Mystery",year:"2025",desc:"A night courier discovers that some deliveries are meant for people who have vanished.",tag:"TRENDING"},
+{id:7,title:"Paper Planets",type:"Anime",genre:"Animation · Family",year:"2023",desc:"A heartfelt animated journey about a child who builds a paper planet in the attic."},
+{id:8,title:"The Green Milepost",type:"Movie",genre:"Thriller · Mystery",year:"2022",desc:"A road trip takes a strange turn when every sign points to a town missing from every map."},
+{id:9,title:"Kitchen of Wonders",type:"Series",genre:"Comedy · Family",year:"2024",desc:"A family-run café becomes the centre of a neighbourhood full of surprises."},
+{id:10,title:"Skybound Letters",type:"Anime",genre:"Romance · Fantasy",year:"2025",desc:"Magical birds carry messages between two people living on opposite sides of a mountain."}
+];
+let active="All";
+const $=id=>document.getElementById(id);
+function filterBy(value){active=value;render();window.scrollTo({top:500,behavior:"smooth"})}
+function render(){
+ const q=$("search").value.trim().toLowerCase();
+ const shown=titles.filter(x=>(active==="All"||x.type===active||(active==="Action"&&x.genre.toLowerCase().includes("action"))||(active==="Romance"&&x.genre.toLowerCase().includes("romance"))||(active==="Comedy"&&x.genre.toLowerCase().includes("comedy")))&&(!q||(x.title+" "+x.genre+" "+x.desc).toLowerCase().includes(q)));
+ $("catalog").innerHTML=shown.map(x=>`<article class="card" onclick="showDetail(${x.id})"><div class="poster"><span>${x.title}</span>${x.tag?`<span class="tag">${x.tag}</span>`:""}</div><div class="info"><b>${x.title}</b><div class="meta">${x.type} · ${x.year}</div><div class="meta">${x.genre}</div></div></article>`).join("");
+ $("empty").hidden=shown.length>0;$("heading").textContent=active==="All"?"Featured picks":active+" collection";$("sub").textContent=shown.length+" titles";
+ document.querySelectorAll("[data-chip],[data-filter]").forEach(b=>b.classList.toggle("active",(b.dataset.chip||b.dataset.filter)===active));
+}
+function showDetail(id){const x=titles.find(t=>t.id===id);$("detail").innerHTML=`<div class="detail"><div class="detailposter">${x.title}</div><div><div class="eyebrow">${x.type} · ${x.year}</div><h2>${x.title}</h2><div class="meta">${x.genre}</div><p style="color:#b9c5ce">${x.desc}</p><p class="meta">This is a sample catalogue listing. Add official viewing links only when you have permission to share them.</p></div></div>`;$("modal").style.display="flex"}
+function closeDetail(){$("modal").style.display="none"}
+document.querySelectorAll("[data-chip],[data-filter]").forEach(b=>b.addEventListener("click",()=>filterBy(b.dataset.chip||b.dataset.filter)));
+$("search").addEventListener("input",render);$("year").textContent=new Date().getFullYear();render();
+</script>
+</body></html>
